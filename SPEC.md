@@ -155,8 +155,7 @@ Con e = 0,9 el bloque 1 vuelve al arco después del segundo choque
   (la v1.0.0 medía −20,1 dB de media, −3,8 dB de máx, sin recorte:
   ese es el objetivo), con fundido de salida. La pista Heroic Age
   queda fuera del render v1.1.0.
-- La leyenda de crédito al reel original: el `texto-publicacion.md`
-  DEL REPO lleva «Inspirado en el reel de @textbook_in_motion» +
+- La leyenda de crédito : el `texto-publicacion.md`
   enlace al reel — prohibida desde 2026-12-07 14:48; quitarla del
   texto que usa el cron. (El texto de la VM
   `~/workspace/reoxlab/choque-cuartotubo-texto-publicacion.md` ya
@@ -215,7 +214,6 @@ final vino solo en los últimos 3 s; logo v2 presente en cabecera.
   IG/Threads (`publish-choque-cuartotubo-ig-threads`, 9 ene 2027
   19:00) a la v1.1.0, QUITANDO `#cfd` del pie (caption, texto
   corto de Threads y TikTok) y confirmando que el texto NO lleva
-  la leyenda «Inspirado en el reel de @textbook_in_motion».
   FB/YT ya programados en plataforma conservan la v1.0.0 (no se
   tocan). X no se toca en esta SPEC.
 

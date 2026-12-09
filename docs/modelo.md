@@ -75,6 +75,6 @@ Se recorta a 45 s, se ajusta el volumen y se aplica un fundido de salida.
 ## Grafo local
 
 Se extrae el grafo del código con Graphify en Magi y se deja sin
-etiquetas semánticas. Se ejecutan graphify update . y
-graphify cluster-only . --no-label. El directorio graphify-out/ se
+etiquetas semánticas. Se ejecutan graphify update. y
+graphify cluster-only. --no-label. El directorio graphify-out/ se
 excluye del control de versiones.
