@@ -1,152 +1,228 @@
-# SPEC — choque-cuartotubo v1.0.0
+# SPEC — choque-cuartotubo v1.1.0 (RE-RENDER, esqueleto maestro)
 
-Versión Reox Lab del reel de @textbook_in_motion «Two Masses Collide After a
-Quarter Pipe: e = 0.2 vs e = 0.9» (DfH_IfBsUaA, 30 oct 2026, verificado por
-navegador 2026-12-05 17:24 CST). Autorización expresa de Francisco 2026-12-05
-17:33 CST («Sí, sigan con el choque-cuartotubo en Magi a pesar del aviso»),
-después del aviso de control de riesgo de las 17:30 CST. Alcance: repo
-fpena/choque-cuartotubo, rama dev, Magi, usuario rixuko. Codex Plus autorizado.
+## Contexto
 
-## 1. Física (la del original, verificada en pantalla)
+Re-render de `choque-cuartotubo` v1.0.0 a v1.1.0. La v1.0.0 NO cumple
+el esqueleto maestro (guía de marca §2.3). Triaje verificado en la VM
+el 2026-12-09 sobre `~/workspace/reoxlab/choque-cuartotubo-v100-9x16.mp4`
+(ffprobe: 1080×1920, 30 fps, **45,000000 s**, h264 + AAC; md5
+`baf3f40750f99a096d44e22d456e3b6b`; audio media −20,1 dB, máx −3,8 dB,
+sin recorte):
 
-Dos masas iguales m. La masa ① baja deslizándose por un cuarto de tubo sin
-fricción (altura h, radio R, μ = 0 en la curva) y llega al pie del tubo
-(x = 0) con v = √(2gh). La masa ② está en reposo en el punto B, unida por un
-resorte k a una pared vertical a la derecha. Suelo horizontal con fricción de
-Coulomb μ. Choque entre las dos masas con coeficiente de restitución e.
-Fórmulas en pantalla en el original (para masas iguales, ⁻ antes del choque,
-⁺ después):
+- t=0: **portada estática** («Dos masas, un choque», e = 0,2 vs e = 0,9)
+  con la simulación reducida a una franja fina abajo (~1/3 inferior del
+  cuadro o menos); cabecera solo con la onda v6 + texto «REOX LAB»
+  (sin el gráfico del logo v2); «Simulado con Python» en el pie
+  (y≈1730), no en pastilla bajo la cabecera.
+- t=22: los dos paneles (e = 0,2 y e = 0,9) con v₁, v₂ y energía en
+  vivo; **sin fragmento de código** a mitad del vídeo.
+- t=39: veredicto «El reparto de velocidad» con los números correctos
+  (3,13 m/s al pie; e = 0,2 → 1,17/1,75 m/s, comp. 0,28 m;
+  e = 0,9 → 0,15/2,78 m/s, comp. 0,54 m; 3 choques en 15 s por panel).
+- t=43,5: tarjeta final sobre fondo **carbón (no vino)**, onda v6
+  grande, lema y @reoxlab, «Suscríbete» sin ¡! y en blanco, y la
+  línea de crédito de la música («Música · Heroic Age / Kevin
+  MacLeod / CC BY 4.0») DENTRO del vídeo.
 
-- En el tubo (x₁ < 0): m·ẍ₁ = mg·sin(−x₁/R)
-- En el suelo (x > 0): m·ẍ = −μmg·sgn(ẋ) + Fₖ
-- Resorte: Fₖ = −k·(x₂ + b/2 − x_C)⁺ (solo su parte positiva: actúa solo
-  cuando la cara derecha de la masa ② pasa x_C)
-- Choque (x₂ − x₁ = b): ẋ₁⁺ = ½[(1−e)ẋ₁⁻ + (1+e)ẋ₂⁻],
-  ẋ₂⁺ = ½[(1+e)ẋ₁⁻ + (1−e)ẋ₂⁻]
+La simulación y los números medidos NO cambian. El texto de
+publicación se conserva tal cual
+(`~/workspace/reoxlab/choque-cuartotubo-texto-publicacion.md`;
+el del repo lleva además una leyenda de crédito — ver «Qué quitar»).
+**Agendado sáb 9 ene 2027 19:00 CST en las 5 redes** (tabla maestra
+fila 64; registro fila 9ene). FB y YouTube ya están programados EN
+PLATAFORMA con la v1.0.0 (cron `schedule-choque-cuartotubo-fb-yt-dec12`,
+que corrió sáb 12 dic 19:00) y CONSERVAN la v1.0.0; solo se actualiza
+el cron de IG/Threads (`publish-choque-cuartotubo-ig-threads`,
+9 ene 2027 19:00).
 
-El ciclo se repite: tras el choque la masa ② comprime el resorte, rebota,
-hay segundo choque, la masa ① vuelve a subir por el tubo y el ciclo continúa.
+Repo: `/home/rixuko/choque-cuartotubo` (rama `dev`, remoto `origin`
+Gitea `fpena/choque-cuartotubo`; clon en SAL-9000, HEAD
+`e1d4cd11d22cff4a4c505aec5b722dd7c5bc8e26` = origin/dev, árbol limpio,
+verificado 2026-12-09). Simulación: Python + numpy (modelo.py;
+`MU = 0.08`, `MU_SPEC = 0.10` — ver corrección fáctica nº 1).
+Render: `render.py` (PIL + ffmpeg). Música v1.0.0: `assets/heroic-age.mp3`
+(«Heroic Age», Kevin MacLeod, CC BY 4.0). Logo v2:
+`/home/rixuko/logo-v2.png`.
 
-## 2. Valores reales (el original NO da ninguno: m, h, k, R, μ, b son solo símbolos)
+## PROHIBIDO re-correr la simulación
 
-Elegidos para que el contraste e = 0,2 vs e = 0,9 sea bien visible y que
-quepan varios choques en el vídeo. Documentarlos también en README.md y en
-docs/modelo.md con esta justificación.
+Los 15 s de física por panel YA están simulados y medidos
+(`resultados.json`, `docs/modelo.md`). **NO se vuelve a correr
+`simular()` ni se cambian parámetros, masas, geometría ni
+restituciones.** El re-render es SOLO un re-corte del vídeo a partir
+de los mismos datos y los mismos números medidos. Si el render
+necesita regenerar los fotogramas, lo hace desde `resultados.json`
+y los parámetros ya verificados, sin cambiarlos.
 
-| Símbolo | Valor | Justificación |
-|---|---|---|
-| m | 1,0 kg (cada masa) | Masas iguales, como en el original |
-| g | 9,81 m/s² | |
-| h = R | 0,50 m | Tubo de medio metro; v al pie = √(2·9,81·0,50) = **3,13 m/s** |
-| b | 0,20 m | Lado del bloque (cuadrado gris, como el original) |
-| x_B | 1,00 m | Centro de la masa ② en reposo; cara derecha en 1,10 m |
-| x_W | 2,60 m | Pared vertical a la derecha |
-| l₀ | 0,80 m | Longitud natural del resorte → x_C = x_W − l₀ = **1,80 m** |
-| k | 20 N/m | Ver §3: compresión máxima ≈ 0,55 m con e = 0,9 |
-| μ | 0,10 | a_fricción = μg = 0,981 m/s² |
-| e | 0,2 y 0,9 | Los dos paneles del original |
+## Entrega
 
-## 3. Números de control (verificar a mano antes de renderizar)
+- Vídeo: `choque-cuartotubo-v110-9x16.mp4`, **45,0 s exactos**,
+  1080×1920, 30 fps, h264, **con pista de audio real** (música CC0,
+  sin voz genérica, sin narración). (`*.mp4` está en `.gitignore`:
+  el vídeo NO se commitea; el commit lleva solo código, tests y docs.)
+- Español en pantalla, **Montserrat** (DejaVu Sans solo para los
+  glifos que Montserrat no trae: μ, subíndices, ẋ), unidades SI
+  (m, m/s, J, N/m, s), **una cifra por plano**, coma decimal.
+- Sin leyenda de crédito al autor original en el vídeo ni en el
+  texto (ver «Qué quitar»).
+- Toda función nueva o tocada lleva comentario/docstring en español.
+- Tests en verde (pytest del proyecto, desde la raíz).
+- Commit en `dev` + push a `origin/dev`. Informe con HEAD, tests,
+  md5 del vídeo y números medidos.
 
-- v al pie del tubo: 3,13 m/s (√(2gh)); el integrador debe darlo dentro del 1 %.
-- Primer choque, e = 0,9: ẋ₁⁺ = 0,05·3,13 = 0,16 m/s; ẋ₂⁺ = 0,95·3,13 = 2,98 m/s.
-  La masa ① casi se detiene; la ② toma casi toda la velocidad.
-- Primer choque, e = 0,2: ẋ₁⁺ = 0,40·3,13 = 1,25 m/s; ẋ₂⁺ = 0,60·3,13 = 1,88 m/s.
-  Ambas avanzan juntas a la derecha.
-- Compresión máxima del resorte (estimada con fricción): e = 0,9 ≈ 0,55 m
-  (cara derecha máx ≈ 2,35 m < 2,60 m, SIN tocar la pared); e = 0,2 ≈ 0,40 m.
-  Si el cálculo da penetración de la pared, ajustar x_W y documentarlo.
-- Pérdida de energía por choque: factor (1 − e²) de la energía cinética
-  relativa (e = 0,2 → 96 %; e = 0,9 → 19 %).
+## Esqueleto maestro (45 s, guía §2.3)
 
-## 4. Modelo numérico
+Capas fijas: logo v2 (gráfico, no solo texto) en cabecera desde el
+fotograma 0 junto a `REOX LAB`; pastilla «Simulado con Python» bajo
+la cabecera (y ≈ 130–200), nunca en la franja inferior; simulación
+a cuadro completo 9:16 (los dos paneles e = 0,2 / e = 0,9 llenan el
+cuadro, sin franja estática ni aire negro); música CC0; zonas
+seguras libres.
 
-- Integrar la masa ① sobre el arco (s ∈ [0, πR/2], θ = s/R, a_t = g·sin θ)
-  hasta el pie; después, ambas masas en el suelo con fricción de Coulomb
-  (a = −μg·sgn(ẋ); si |ẋ| < μg·dt, la masa se detiene: no invertir el signo),
-  resorte solo en su parte positiva, y choque instantáneo con las fórmulas
-  de §1 cuando x₂ − x₁ = b (detectar el contacto con paso fino, dt ≤ 1e-4 s
-  o detección de eventos; justificar la elección en docs/modelo.md).
-- Simular 15 s de física por panel. Registrar cada choque (instante,
-  velocidades antes/después, energía antes/después) para el veredicto.
-- Python + Numba si hace falta; la integración es ligera, Python puro con
-  numpy basta si el rendimiento lo permite. Citar la herramienta en pantalla
-  y en README/docs («Simulado con Python + Numba» o «Simulado con Python»,
-  según lo usado).
+1. **0–3 s — Gancho:** los dos bloques YA en movimiento desde el
+   fotograma 0 (el bloque 1 bajando por el cuarto de tubo y el
+   bloque 2 en reposo al pie, en ambos paneles), con la pregunta
+   en grande encima (1 línea): «¿Rebota o se queda?». Cero código.
+   Nada de portada estática.
+2. **3–10 s — Referencia:** dos masas iguales m = 1,0 kg; cuarto de
+   tubo R = h = 0,50 m; el bloque 2 en reposo en x = 1,00 m, unido
+   por un resorte k = 20 N/m a la pared en x = 2,60 m; suelo con
+   fricción μ = 0,08.
+3. **10–20 s — Cambio:** el descenso a velocidad real (1×) hasta el
+   primer choque (t ≈ 0,68 s de física), con v₁, v₂ y energía
+   cinética en vivo en cada panel; se señala la rapidez al pie:
+   **3,13 m/s**.
+4. **20–24 s — Núcleo técnico:** sobre la simulación, fragmento
+   FIJO de 1–6 líneas clave del código real (`modelo.py`,
+   función `choque`), letra grande:
+   `centro = (v1 + v2) / 2`,
+   `rebote = e * (v1 - v2) / 2`,
+   `return centro - rebote, centro + rebote`.
+   El archivo completo queda en el repo y enlazado en la descripción.
+5. **24–36 s — Contraste:** choques múltiples a ×2 con contador de
+   choques y energía total en vivo; se ve la diferencia entre
+   paneles: con e = 0,2 ambas masas avanzan juntas a la derecha;
+   con e = 0,9 el bloque 1 casi se detiene, el bloque 2 rebota
+   fuerte y, tras el segundo choque, el bloque 1 vuelve a subir
+   por el tubo.
+6. **36–42 s — Veredicto:** se responde la pregunta inicial con el
+   número MEDIDO: al pie del tubo **3,13 m/s**; tras el primer
+   choque, con e = 0,2 los bloques salen a **1,17 y 1,75 m/s** y el
+   resorte se comprime **0,28 m**; con e = 0,9 salen a **0,15 y
+   2,78 m/s** y la compresión llega a **0,54 m**; **3 choques en
+   15 s** en cada panel.
+7. **42–45 s — Tarjeta final (3 s, diseño único):** fondo vino
+   `#80001E`, «¡Suscríbete!» en dorado, lema «Ciencia y tecnología
+   sin humo» en blanco, `@reoxlab` en dorado. Solo al final.
 
-## 5. Tests (pytest, todos deben pasar)
+## Números (NO cambian; medidos en la v1.0.0, μ = 0,08)
 
-1. `test_velocidad_pie_tubo`: v al pie = √(2gh) dentro del 1 %.
-2. `test_momento_choque`: el momento total se conserva en el instante del
-   choque (a precisión numérica) para e = 0,2 y e = 0,9.
-3. `test_perdida_energia_choque`: la pérdida de energía cinética por choque
-   es (1 − e²) de la energía cinética relativa, dentro del 2 %.
-4. `test_resorte_sin_pared`: la cara derecha de la masa ② nunca pasa x_W
-   (sin penetración de la pared) en los 15 s, para ambos e.
-5. `test_trabajo_friccion`: en un tramo de suelo sin resorte ni choque, el
-   trabajo de la fricción iguala la pérdida de energía cinética (dentro del
-   2 %).
-6. `test_choques_multiples`: hay al menos 3 choques en 15 s para ambos e, y
-   la energía total decrece monótonamente entre choques.
+| Magnitud | e = 0,2 | e = 0,9 |
+|---|---:|---:|
+| Rapidez al pie del tubo (m/s) | **3,13** | **3,13** |
+| Rapidez al contacto, tras la fricción (m/s) | 2,92 | 2,92 |
+| v₁ tras el primer choque (m/s) | **1,17** | **0,15** |
+| v₂ tras el primer choque (m/s) | **1,75** | **2,78** |
+| Instante del primer choque (s) | 0,68 | 0,68 |
+| Choques en 15 s | **3** | **3** |
+| Energía final (J) | 0,00 | 0,00 |
+| Compresión máxima del resorte (m) | **0,28** | **0,54** |
 
-## 6. Vídeo (9:16, 1080×1920, 30 fps, ~45 s, h264 + AAC)
+Parámetros fijos: m = 1,0 kg por bloque; g = 9,81 m/s²; h = R = 0,50 m;
+b = 0,20 m; x_B = 1,00 m; x_W = 2,60 m; l₀ = 0,80 m (x_C = 1,80 m);
+k = 20 N/m; μ = 0,08; e = 0,2 y 0,9. Pérdida de energía cinética
+relativa por choque: (1 − e²): 96 % con e = 0,2; 19 % con e = 0,9.
+Con e = 0,9 el bloque 1 vuelve al arco después del segundo choque
+(velocidad −1,87 m/s); con e = 0,2 permanece en el suelo.
 
-Estructura (la del original es un bucle lento sin números; la versión Reox
-Lab es prolija: valores reales, velocidades y energías visibles, ritmo
-legible):
+## Qué quitar respecto a v1.0.0
 
-- 0–3 s: portada «Dos masas, un choque» + e = 0,2 vs e = 0,9.
-- 3–15 s: descenso + primer choque, ambos paneles a velocidad real (1×),
-  con v₁, v₂ y energía cinética en vivo en cada panel.
-- 15–27 s: fase de choques múltiples a ×2, con contador de choques y
-  energía total en vivo (el contraste entre paneles debe verse: con e = 0,9
-  la masa ① se queda casi quieta y la ② rebota fuerte; con e = 0,2 ambas
-  avanzan juntas).
-- 27–35 s: las fórmulas del choque (masas iguales), del resorte y de la
-  fricción, en español y con los valores reales.
-- 35–42 s: veredicto con los números medidos (v al pie 3,13 m/s; reparto de
-  velocidades del primer choque por e; nº de choques en 15 s; energía
-  restante al final por panel; compresión máxima del resorte).
-- 42–45 s: tarjeta de suscripción (lema «Ciencia y tecnología sin humo» +
-  @reoxlab), SOLO al final, nunca en medio.
+- La portada estática de 0–3 s (ahora gancho con la simulación en
+  movimiento + pregunta «¿Rebota o se queda?» desde t=0).
+- La simulación en franja estrecha (ahora los dos paneles llenan
+  el cuadro 9:16).
+- La onda v6 como único símbolo en la cabecera (ahora el gráfico
+  del logo v2 junto a «REOX LAB» desde t=0).
+- «Simulado con Python» en el pie y≈1730 (ahora pastilla bajo la
+  cabecera, y ≈ 130–200).
+- La tarjeta final sobre fondo carbón (ahora el diseño vino único);
+  «Suscríbete» sin ¡! y en blanco (ahora «¡Suscríbete!» dorado y
+  @reoxlab dorado).
+- La línea de crédito de la música DENTRO del vídeo (la atribución
+  queda solo en el texto de publicación).
+- La música «Heroic Age» (CC BY 4.0): sustituir por música propia
+  CC0 1.0 sintetizada de Reox Lab, 45 s, nivel medio ≈ −20 dB
+  (la v1.0.0 medía −20,1 dB de media, −3,8 dB de máx, sin recorte:
+  ese es el objetivo), con fundido de salida. La pista Heroic Age
+  queda fuera del render v1.1.0.
+- La leyenda de crédito al reel original: el `texto-publicacion.md`
+  DEL REPO lleva «Inspirado en el reel de @textbook_in_motion» +
+  enlace al reel — prohibida desde 2026-12-07 14:48; quitarla del
+  texto que usa el cron. (El texto de la VM
+  `~/workspace/reoxlab/choque-cuartotubo-texto-publicacion.md` ya
+  NO la lleva: correcto, no reintroducirla.)
 
-Marca Reox Lab: Vino #80001E, Dorado #CCA757, Carbón #131315; Montserrat
-(para glifos que Montserrat no trae — μ, subíndices, ẋ — usar DejaVu Sans);
-símbolo v6 (onda). Todo en español y sistema métrico. Sin voz genérica.
-Música de fondo libre de derechos y documentada: «Heroic Age» de Kevin
-MacLeod (Incompetech, CC BY) — buscar el archivo en Magi en los proyectos
-anteriores (p. ej. /home/rixuko/flor-animada/ o similar); si no aparece,
-descargarlo de incompetech.com y dejar constancia de la licencia en
-docs/modelo.md. OJO: la atribución en el borrador de publicación debe decir
-CC BY 4.0 (la ficha actual de Incompetech), no 3.0.
+## Correcciones fácticas
 
-## 7. Entregables (en este orden)
+1. **μ = 0,08, no 0,10.** La SPEC v1.0.0 §2 fijaba μ = 0,10, pero
+   el vídeo se renderizó con μ = 0,08 (`modelo.py`: `MU = 0.08`,
+   `MU_SPEC = 0.10`; `docs/modelo.md` lo documenta: con 0,10 hay
+   2 choques por panel, con 0,08 hay 3). Todos los números medidos
+   de esta SPEC corresponden a μ = 0,08. La v1.1.0 adopta μ = 0,08
+   como valor del vídeo; el 0,10 de la SPEC v1.0.0 queda derogado
+   para el vídeo (se conserva en `docs/modelo.md` solo como
+   comparación).
+2. **#cfd es un error: quitarlo.** Es mecánica (choques,
+   restitución, resorte, fricción), no fluidos. Al actualizar el
+   cron de IG/Threads hay que QUITAR `#cfd` del pie: aparece en
+   el caption (`#ReoxLab #fisica #mecanica #coeficientederestitucion
+   #simulacion #cfd`), en el texto corto de Threads
+   (`#ReoxLab #cfd`) y en el texto de TikTok
+   (`#ReoxLab #fisica #mecanica #cfd`). Los demás hashtags se
+   conservan. (Decisión ya tomada; no reabrir.)
 
-1. Este SPEC (ya escrito) + README.md + docs/modelo.md (modelo, valores,
-   justificaciones, desviaciones y caveats con honestidad).
-2. Código + tests (pytest, todos en verde) + `requisitos.txt` o entorno
-   documentado.
-3. Vídeo renderizado EN MAGI (`choque-cuartotubo-v100-9x16.mp4`, 1080×1920,
-   30 fps, ~45 s) + fotogramas de verificación leídos por el coordinador.
-4. Texto de publicación en español (título + pie + hashtags) en
-   `texto-publicacion.md`.
-5. Nota en el baúl de Obsidian en Magi (`/home/reox/reoxlab/ReoxLab/Notas/
-   Proyectos/choque-cuartotubo/Veredicto.md`): propietario reox:reox, modo
-   664, ACL user:rixuko:rw- (hacer chown/chmod/setfacl TODO bajo `sudo -n`,
-   en ese orden, o falla por permisos).
-6. Graphify local en Magi (`graphify-out/` en .gitignore; la llave de
-   Gemini puede estar vacía: dejar sin etiquetar y documentarlo).
-7. Commit + push a `origin/dev` (el coordinador lo verifica; NO pushear
-   antes de que él lo pida).
-8. Copia del vídeo a `~/workspace/reoxlab/` con md5 (la hace el coordinador).
+## Render
 
-## 8. Reglas duras
+Reutilizar `render.py` adaptando duraciones y escenas al esqueleto
+de arriba (la simulación no cambia): salida
+`choque-cuartotubo-v110-9x16.mp4` (hoy la línea 204 fija
+`choque-cuartotubo-v100-9x16.mp4`; cambiar el nombre), 45,0 s,
+1080×1920, 30 fps, h264 + AAC. La función `base()` dibuja hoy la
+onda v6 y el «Simulado con Python» del pie: sustituir por logo v2
+(`/home/rixuko/logo-v2.png`) en cabecera y pastilla bajo ella; la
+función `onda()` (símbolo v6) deja de usarse en la cabecera y en la
+tarjeta final. Entorno SAL-9000: venv de render
+`/home/rixuko/venvs/reoxlab-render` (numpy, Pillow, pytest);
+Montserrat en `~/.fonts/Montserrat-Variable.ttf` (variable
+`MONTSERRAT` si cambia la ruta); ffmpeg con libx264 y AAC.
+Añadir/actualizar tests: duración 45,0 s; 1080×1920; 30 fps; pista
+de audio presente; primer fotograma con simulación en movimiento
+(no portada); fragmento de código presente a 20–24 s; tarjeta
+final vino solo en los últimos 3 s; logo v2 presente en cabecera.
 
-- TODA función comentada en español (docstring: qué hace, parámetros, qué
-  devuelve, lo no obvio), sin excepciones, incluyendo helpers y tests.
-- Trabajo como rixuko en Magi. Modelos: NO Argon; solo Neon, Carbon y
-  Hydrogen; Opus 5.5 reservado, no usarlo.
-- Todo en español y sistema métrico. Citar la herramienta de simulación en
-  pantalla y en docs. Tarjeta de suscripción solo al final. Sin voz genérica.
-- No inventar números: todo número en pantalla o en el veredicto sale de la
-  simulación o de los tests, y se documenta su origen.
+## Verificación antes de entregar
+
+- `ffprobe`: 1080×1920, 30 fps, 45,0 s, pista de audio presente
+  (AAC; media ≈ −20 dB, sin recorte).
+- Fotogramas leídos: t≈0 (gancho en movimiento + pregunta), t≈22
+  (núcleo técnico), t≈39 (veredicto), t≈43,5 (tarjeta vino).
+- `md5sum` del vídeo anotado en el informe.
+- `pytest -q` en verde (6 tests de `test_modelo.py` + los nuevos
+  de render).
+- `git status` limpio tras el push; HEAD = origin/dev
+  (verificar con `git ls-remote origin dev`; NUNCA `git log`).
+- Crons (SOLO tras verificar): actualizar SOLO el cron de
+  IG/Threads (`publish-choque-cuartotubo-ig-threads`, 9 ene 2027
+  19:00) a la v1.1.0, QUITANDO `#cfd` del pie (caption, texto
+  corto de Threads y TikTok) y confirmando que el texto NO lleva
+  la leyenda «Inspirado en el reel de @textbook_in_motion».
+  FB/YT ya programados en plataforma conservan la v1.0.0 (no se
+  tocan). X no se toca en esta SPEC.
+
+## Antes de lanzar
+
+Copiar esta SPEC a `/home/rixuko/choque-cuartotubo/SPEC.md` en
+SAL-9000 (sustituye a la SPEC v1.0.0; la anterior queda en el
+historial de git). Lanzar solo tras el sí expreso NUEVO de
+Francisco tras el aviso de control de riesgo al clonar
+(2026-12-09 ~00:12); el clon está intacto, HEAD e1d4cd1.

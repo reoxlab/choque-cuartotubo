@@ -3,3 +3,6 @@ __pycache__/
 graphify-out/
 fotogramas/
 *.mp4
+*.wav
+*.log
+rerender-*-launch.sh

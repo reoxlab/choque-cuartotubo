@@ -1,4 +1,4 @@
-# Dos masas, un choque
+# Dos masas, un choque (v1.1.0)
 
 Se simulan 15 s con Python para dos bloques que chocan en un suelo con
 fricción. El primero baja por un cuarto de tubo liso y el segundo puede
@@ -14,16 +14,19 @@ comprimir un resorte. Se comparan dos coeficientes de restitución.
 | Pared | 2,60 m | Anclaje fuera del recorrido de los bloques. |
 | Longitud natural | 0,80 m | La compresión inicia en 1,80 m. |
 | Constante del resorte | 20 N/m | Con e = 0,9, la compresión máxima del vídeo es 0,54 m. |
-| Fricción del suelo | 0,08 en el vídeo y 0,10 en el SPEC | Se obtienen tres choques por panel con 0,08 y dos con 0,10. |
+| Fricción del suelo | 0,08 | Tres choques por panel en 15 s (el 0,10 previo daba dos). |
 | Restitución | 0,2 y 0,9 | Se comparan el reparto de rapidez y la pérdida relativa. |
 
 Se requiere Python 3, FFmpeg con libx264 y AAC, Montserrat variable y
-DejaVu Sans. En Magi se busca Montserrat en ~/.fonts/Montserrat-Variable.ttf.
-La variable MONTSERRAT permite indicar otra ruta.
+DejaVu Sans / DejaVu Sans Mono. Por defecto se busca Montserrat en
+`~/.fonts/Montserrat-Variable.ttf` (variable de entorno `MONTSERRAT` para
+otra ruta) y el emblema `logo-v2.png` en `/home/rixuko/logo-v2.png`.
 
     python3 -m pip install -r requisitos.txt
     python3 -m pytest -q
     python3 render.py
 
-Se generan choque-cuartotubo-v100-9x16.mp4 y resultados.json. El JSON
-contiene el registro de cada choque. [Modelo y controles](docs/modelo.md).
+Se genera `choque-cuartotubo-v110-9x16.mp4` (45,0 s, 1080×1920, 30 fps,
+H.264 + AAC con música propia CC0 1.0 sintetizada en `musica.py`) a partir
+de los resultados verificados en `resultados.json`.
+[Modelo y controles](docs/modelo.md).
